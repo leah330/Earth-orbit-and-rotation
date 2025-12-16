@@ -1,0 +1,148 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earth Orbit & Rotation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      min-height: 100vh;
+      background: #0a0a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .solar-system {
+      position: relative;
+      width: 400px;
+      height: 400px;
+    }
+
+    /* Orbit path */
+    .orbit-path {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      border: 1px dashed rgba(255,255,255,0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Sun */
+    .sun {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #ffdd00, #ff8800);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 60px #ffaa00, 0 0 100px #ff6600;
+    }
+
+    /* Earth orbit container */
+    .earth-orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300px;
+      height: 300px;
+      transform: translate(-50%, -50%);
+      animation: orbit 10s linear infinite;
+    }
+
+    /* Earth */
+    .earth {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(to right, #1e90ff, #228b22, #1e90ff);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      animation: rotate 2s linear infinite;
+      box-shadow: 0 0 20px rgba(30, 144, 255, 0.5);
+    }
+
+    /* Orbit animation */
+    @keyframes orbit {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Rotation animation */
+    @keyframes rotate {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label { font-size: 14px; }
+    input[type="range"] { width: 150px; }
+  </style>
+</head>
+<body>
+  <h1>Earth's Orbit & Rotation</h1>
+  
+  <div class="solar-system">
+    <div class="orbit-path"></div>
+    <div class="sun"></div>
+    <div class="earth-orbit" id="earthOrbit">
+      <div class="earth" id="earth"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="control">
+      <label>Orbit Speed: <span id="orbitValue">10</span>s</label>
+      <input type="range" id="orbitSpeed" min="2" max="30" value="10">
+    </div>
+    <div class="control">
+      <label>Rotation Speed: <span id="rotateValue">2</span>s</label>
+      <input type="range" id="rotateSpeed" min="0.5" max="10" value="2" step="0.5">
+    </div>
+  </div>
+
+  <script>
+    const earthOrbit = document.getElementById('earthOrbit');
+    const earth = document.getElementById('earth');
+    const orbitSlider = document.getElementById('orbitSpeed');
+    const rotateSlider = document.getElementById('rotateSpeed');
+
+    orbitSlider.addEventListener('input', (e) => {
+      earthOrbit.style.animationDuration = e.target.value + 's';
+      document.getElementById('orbitValue').textContent = e.target.value;
+    });
+
+    rotateSlider.addEventListener('input', (e) => {
+      earth.style.animationDuration = e.target.value + 's';
+      document.getElementById('rotateValue').textContent = e.target.value;
+    });
+  </script>
+</body>
+</html>
